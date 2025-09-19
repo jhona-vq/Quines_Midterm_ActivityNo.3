@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <meta name="description" content="Comprehensive medical practice dashboard for managing website content, doctor profiles, statistics, and client testimonials">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h1>Dashboard</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#" data-section="hero" class="nav-link active">Hero</a></li>
+                <li><a href="#" data-section="stats" class="nav-link">Stats</a></li>
+                <li><a href="#" data-section="about-us" class="nav-link">About Us</a></li>
+                <li><a href="#" data-section="how-it-works" class="nav-link">How It Works</a></li>
+                <li><a href="#" data-section="best-doctors" class="nav-link">Best Doctors</a></li>
+                <li><a href="#" data-section="what-clients-say" class="nav-link">What Clients Say</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Hero Section -->
+            <section id="hero-section" class="content-section active">
+                <h1 class="page-title">Modify Hero/Banner Section</h1>
+                <div class="hero-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Upload Banner Image</h3>
+                        </div>
+                        <div class="card-content">
+                            <input type="file" id="hero-image-upload" accept="image/*" class="file-input">
+                            <div class="image-preview">
+                                <img id="hero-image-preview" src="female.png" alt="Hero doctor image">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Banner Description</h3>
+                        </div>
+                        <div class="card-content">
+                            <textarea id="hero-description" rows="8" placeholder="Enter banner description...">He preference connection astonished on of ye. Partiality on or continuing in particular principles as. Do believing oh disposing to supported allowance we.</textarea>
+                            <button class="btn btn-primary" onclick="updateHero()">Update</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats Section -->
+            <section id="stats-section" class="content-section">
+                <h1 class="page-title">Modify Our Stats Section</h1>
+                <div class="stats-container">
+                    <div class="stat-item card">
+                        <div class="stat-row">
+                            <div class="stat-label">Stat 1</div>
+                            <input type="text" class="stat-input" value="25,356" data-stat="0" data-field="value">
+                            <input type="text" class="stat-input" value="Patients Served" data-stat="0" data-field="description">
+                            <button class="btn btn-primary" onclick="updateStat(0)">Update</button>
+                        </div>
+                    </div>
+                    <div class="stat-item card">
+                        <div class="stat-row">
+                            <div class="stat-label">Stat 2</div>
+                            <input type="text" class="stat-input" value="6,050" data-stat="1" data-field="value">
+                            <input type="text" class="stat-input" value="Consultations this week" data-stat="1" data-field="description">
+                            <button class="btn btn-primary" onclick="updateStat(1)">Update</button>
+                        </div>
+                    </div>
+                    <div class="stat-item card">
+                        <div class="stat-row">
+                            <div class="stat-label">Stat 3</div>
+                            <input type="text" class="stat-input" value="21" data-stat="2" data-field="value">
+                            <input type="text" class="stat-input" value="Locations" data-stat="2" data-field="description">
+                            <button class="btn btn-primary" onclick="updateStat(2)">Update</button>
+                        </div>
+                    </div>
+                    <div class="stat-item card">
+                        <div class="stat-row">
+                            <div class="stat-label">Stat 4</div>
+                            <input type="text" class="stat-input" value="95%" data-stat="3" data-field="value">
+                            <input type="text" class="stat-input" value="Success Rate" data-stat="3" data-field="description">
+                            <button class="btn btn-primary" onclick="updateStat(3)">Update</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Us Section -->
+            <section id="about-us-section" class="content-section">
+                <h1 class="page-title">Modify About Us Section</h1>
+                <div class="hero-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Upload About Us Image</h3>
+                        </div>
+                        <div class="card-content">
+                            <input type="file" id="about-image-upload" accept="image/*" class="file-input">
+                            <div class="image-preview">
+                                <img id="about-image-preview" src="male.jpg" alt="About us image">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>About Us Description</h3>
+                        </div>
+                        <div class="card-content">
+                            <textarea id="about-description" rows="8" placeholder="Enter about us description...">He preference connection astonished on of ye. Partiality on or continuing in particular principles as. Do believing oh disposing to supported allowance we.</textarea>
+                            <button class="btn btn-primary" onclick="updateAbout()">Update</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How It Works Section -->
+            <section id="how-it-works-section" class="content-section">
+                <h1 class="page-title">Modify How It Works Section</h1>
+                <div class="steps-container">
+                    <div class="step-item card">
+                        <div class="step-row">
+                            <div class="step-number">01</div>
+                            <input type="text" class="step-input" value="Create Account" data-step="0" data-field="title">
+                            <input type="text" class="step-input" value="Latter person am secure of estate ger" data-step="0" data-field="description">
+                            <button class="btn btn-primary" onclick="updateStep(0)">Update</button>
+                        </div>
+                    </div>
+                    <div class="step-item card">
+                        <div class="step-row">
+                            <div class="step-number">02</div>
+                            <input type="text" class="step-input" value="Search Doctor" data-step="1" data-field="title">
+                            <input type="text" class="step-input" value="Latter person am secure of estate ger" data-step="1" data-field="description">
+                            <button class="btn btn-primary" onclick="updateStep(1)">Update</button>
+                        </div>
+                    </div>
+                    <div class="step-item card">
+                        <div class="step-row">
+                            <div class="step-number">03</div>
+                            <input type="text" class="step-input" value="Schedule Appointment" data-step="2" data-field="title">
+                            <input type="text" class="step-input" value="Latter person am secure of estate ger" data-step="2" data-field="description">
+                            <button class="btn btn-primary" onclick="updateStep(2)">Update</button>
+                        </div>
+                    </div>
+                    <div class="step-item card">
+                        <div class="step-row">
+                            <div class="step-number">04</div>
+                            <input type="text" class="step-input" value="Start Consultation" data-step="3" data-field="title">
+                            <input type="text" class="step-input" value="Latter person am secure of estate ger" data-step="3" data-field="description">
+                            <button class="btn btn-primary" onclick="updateStep(3)">Update</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Best Doctors Section -->
+            <section id="best-doctors-section" class="content-section">
+                <div class="section-header">
+                    <h1 class="page-title">View All Doctors</h1>
+                    <button class="btn btn-success" onclick="openAddDoctorModal()">Add New Doctor</button>
+                </div>
+                
+                <div class="card">
+                    <div class="table-controls">
+                        <div class="table-control-left">
+                            <span>Show</span>
+                            <select id="doctors-per-page">
+                                <option value="10">10</option>
+                                <option value="25">25</option>
+                                <option value="50">50</option>
+                            </select>
+                            <span>entries</span>
+                        </div>
+                        <div class="table-control-right">
+                            <label>Search:</label>
+                            <input type="text" id="doctors-search" placeholder="Search doctors...">
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Doctor Image</th>
+                                    <th>Doctor Name</th>
+                                    <th>Qualification</th>
+                                    <th>Rating (1-5 Stars)</th>
+                                    <th>Short Description</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="doctors-table-body">
+                                <!-- Doctors will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-pagination">
+                        <span id="doctors-pagination-info">Showing 1 to 3 of 3 entries</span>
+                        <div class="pagination-controls">
+                            <button class="btn btn-outline" disabled>Previous</button>
+                            <button class="btn btn-primary">1</button>
+                            <button class="btn btn-outline" disabled>Next</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- What Clients Say Section -->
+            <section id="what-clients-say-section" class="content-section">
+                <div class="section-header">
+                    <h1 class="page-title">View All Clients Comment</h1>
+                    <button class="btn btn-success" onclick="openAddCommentModal()">Add New Comment</button>
+                </div>
+                
+                <div class="card">
+                    <div class="table-controls">
+                        <div class="table-control-left">
+                            <span>Show</span>
+                            <select id="comments-per-page">
+                                <option value="10">10</option>
+                                <option value="25">25</option>
+                                <option value="50">50</option>
+                            </select>
+                            <span>entries</span>
+                        </div>
+                        <div class="table-control-right">
+                            <label>Search:</label>
+                            <input type="text" id="comments-search" placeholder="Search comments...">
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Comment Title</th>
+                                    <th>Comment Description</th>
+                                    <th>Rating (1-5 Stars)</th>
+                                    <th>Name of Commenter</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="comments-table-body">
+                                <!-- Comments will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-pagination">
+                        <span id="comments-pagination-info">Showing 1 to 3 of 3 entries</span>
+                        <div class="pagination-controls">
+                            <button class="btn btn-outline" disabled>Previous</button>
+                            <button class="btn btn-primary">1</button>
+                            <button class="btn btn-outline" disabled>Next</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Add/Edit Doctor -->
+    <div id="doctor-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="doctor-modal-title">Add New Doctor</h2>
+                <span class="close" onclick="closeDoctorModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Doctor Image</label>
+                    <input type="file" id="doctor-image-upload" accept="image/*" class="file-input">
+                </div>
+                <div class="form-group">
+                    <label>Doctor Name</label>
+                    <input type="text" id="doctor-name" placeholder="Dr. Andrew">
+                </div>
+                <div class="form-group">
+                    <label>Qualification (e.g., Surgeon)</label>
+                    <input type="text" id="doctor-qualification" placeholder="Oncologist">
+                </div>
+                <div class="form-group">
+                    <label>Rating (1-5 Stars)</label>
+                    <input type="number" id="doctor-rating" min="1" max="5" value="5">
+                </div>
+                <div class="form-group">
+                    <label>Short Description</label>
+                    <textarea id="doctor-description" placeholder="And excellence partiality estimating terminated day everything."></textarea>
+                </div>
+                <button id="doctor-submit-btn" class="btn btn-primary btn-full" onclick="submitDoctor()">Update</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Add/Edit Comment -->
+    <div id="comment-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="comment-modal-title">Add New Comment</h2>
+                <span class="close" onclick="closeCommentModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Name of Commenter</label>
+                    <input type="text" id="comment-name" placeholder="Paul">
+                </div>
+                <div class="form-group">
+                    <label>Comment Title</label>
+                    <input type="text" id="comment-title" placeholder="My best pick so far">
+                </div>
+                <div class="form-group">
+                    <label>Comment Description</label>
+                    <textarea id="comment-description" placeholder="Warrant present garrets limited cordial in inquiry to. Supported me sweetness behaviour shameless excellent so arranging."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Rating (1-5 Stars)</label>
+                    <input type="number" id="comment-rating" min="1" max="5" value="5">
+                </div>
+                <button id="comment-submit-btn" class="btn btn-primary btn-full" onclick="submitComment()">Update Comment</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
